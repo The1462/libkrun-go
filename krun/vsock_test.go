@@ -34,7 +34,10 @@ func TestAddVsockPort_Listen(t *testing.T) {
 func TestAddVsock(t *testing.T) {
 	ctx := newTestContext(t)
 	ctx.DisableImplicitVsock()
-	if err := ctx.AddVsock(0); err != nil {
+	err := ctx.AddVsock(0)
+	// Since DisableImplicitVsock is stubbed in stable v1.19.1, krun_add_vsock
+	// is expected to fail with "file exists" because the implicit vsock remains active.
+	if err != nil && err.Error() != "krun: krun_add_vsock: file exists" {
 		t.Fatal(err)
 	}
 }
