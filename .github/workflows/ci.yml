@@ -24,18 +24,13 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Install libkrunfw
+      - name: Install precompiled libkrun and libkrunfw
         run: |
-          curl -fL https://github.com/containers/libkrunfw/releases/download/v5.2.0/libkrunfw-x86_64.tgz | tar xz
-          sudo mkdir -p /usr/local/lib64
-          sudo cp lib64/* /usr/local/lib64/
-          sudo ldconfig
-
-      - name: Build and install libkrun
-        run: |
-          cd libkrun
-          make BLK=1 NET=1
-          sudo make install
+          curl -L -s https://github.com/The1462/libkrun/releases/download/v1.19.1-gcore/libkrun-x86_64.tar.gz | tar xz
+          sudo mkdir -p /usr/local/lib64 /usr/local/lib64/pkgconfig /usr/local/include
+          sudo cp -d lib64/libkrun*.so* /usr/local/lib64/
+          sudo cp lib64/pkgconfig/libkrun.pc /usr/local/lib64/pkgconfig/
+          sudo cp include/*.h /usr/local/include/
           echo /usr/local/lib64 | sudo tee /etc/ld.so.conf.d/libkrun.conf
           sudo ldconfig
 
