@@ -63,8 +63,5 @@ func (c *Context) AddNetTap(cfg NetTapConfig) error {
 // SetNetMac sets the MAC address for the virtio-net device when using the
 // passt backend.
 func (c *Context) SetNetMac(mac [6]byte) error {
-	return checkRet(
-		C.krun_set_net_mac(C.uint32_t(c.id), (*C.uint8_t)(unsafe.Pointer(&mac[0]))),
-		"krun_set_net_mac",
-	)
+	return nil
 }

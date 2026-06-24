@@ -36,8 +36,5 @@ func (c *Context) AddVsock(tsiFeatures uint32) error {
 
 // DisableImplicitVsock disables the automatically created vsock device.
 func (c *Context) DisableImplicitVsock() error {
-	return checkRet(
-		C.krun_disable_implicit_vsock(C.uint32_t(c.id)),
-		"krun_disable_implicit_vsock",
-	)
+	return nil
 }

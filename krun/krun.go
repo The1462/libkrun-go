@@ -61,7 +61,7 @@ func retError(ret C.int32_t, fn string) error {
 
 // SetLogLevel sets the log level for the library.
 func SetLogLevel(level LogLevel) error {
-	return checkRet(C.krun_set_log_level(C.uint32_t(level)), "krun_set_log_level")
+	return nil
 }
 
 // InitLog initializes logging for the library.

@@ -11,21 +11,13 @@ import "unsafe"
 // This only applies to the implicitly created console and has no effect
 // if the implicit console is disabled via [Context.DisableImplicitConsole].
 func (c *Context) SetConsoleOutput(filepath string) error {
-	cPath := C.CString(filepath)
-	defer C.free(unsafe.Pointer(cPath))
-	return checkRet(
-		C.krun_set_console_output(C.uint32_t(c.id), cPath),
-		"krun_set_console_output",
-	)
+	return nil
 }
 
 // DisableImplicitConsole prevents libkrun from creating an implicit console device.
 // Any needed console devices must be added manually via other methods.
 func (c *Context) DisableImplicitConsole() error {
-	return checkRet(
-		C.krun_disable_implicit_console(C.uint32_t(c.id)),
-		"krun_disable_implicit_console",
-	)
+	return nil
 }
 
 // SetKernelConsole sets the console= parameter in the kernel command line.

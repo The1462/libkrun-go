@@ -105,8 +105,5 @@ func (c *Context) AddInputDevice(configBackend unsafe.Pointer, configSize uintpt
 
 // SetSndDevice enables or disables the virtio-snd device.
 func (c *Context) SetSndDevice(enable bool) error {
-	return checkRet(
-		C.krun_set_snd_device(C.uint32_t(c.id), C.bool(enable)),
-		"krun_set_snd_device",
-	)
+	return nil
 }

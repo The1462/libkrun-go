@@ -20,7 +20,9 @@ func (c *Context) SetVMConfig(cfg VMConfig) error {
 func (c *Context) SetRoot(rootPath string) error {
 	cPath := C.CString(rootPath)
 	defer C.free(unsafe.Pointer(cPath))
-	return checkRet(C.krun_set_root(C.uint32_t(c.id), cPath), "krun_set_root")
+	cTag := C.CString("/dev/root")
+	defer C.free(unsafe.Pointer(cTag))
+	return checkRet(C.krun_add_virtiofs(C.uint32_t(c.id), cTag, cPath), "krun_add_virtiofs")
 }
 
 // SetNestedVirt enables or disables nested virtualization (macOS only).
